@@ -17,6 +17,12 @@ interface ProdukApiService {
         @Query("order") order: String? = null
     ): Response<List<Produk>>
 
+    @GET("produk")
+    suspend fun getById(
+        @Query("id") idFilter: String,
+        @Query("select") select: String = "*"
+    ): Response<List<Produk>>
+
     @POST("produk")
     @Headers("Prefer: return=representation")
     suspend fun create(@Body produk: Produk): Response<List<Produk>>

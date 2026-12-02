@@ -15,7 +15,8 @@ import com.example.rrf_lays.data.model.Outlet
 class OutletManagementAdapter(
     private val listOutlet: List<Outlet>,
     private val onEdit: (Outlet) -> Unit,
-    private val onDelete: (Outlet) -> Unit
+    private val onDelete: (Outlet) -> Unit,
+    private val onQrClick: (Outlet) -> Unit
 ) : RecyclerView.Adapter<OutletManagementAdapter.OutletViewHolder>() {
 
     class OutletViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -23,6 +24,7 @@ class OutletManagementAdapter(
         val tvAlamat: TextView = view.findViewById(R.id.tvOutletAlamat)
         val chipJamBuka: TextView = view.findViewById(R.id.chipJamBuka)
         val btnLihatPeta: Button = view.findViewById(R.id.btnLihatPeta)
+        val btnQr: ImageButton = view.findViewById(R.id.btnOutletQr)
         val btnEdit: ImageButton = view.findViewById(R.id.btnOutletEdit)
         val btnDelete: ImageButton = view.findViewById(R.id.btnOutletDelete)
     }
@@ -51,6 +53,10 @@ class OutletManagementAdapter(
                 val browserUri = Uri.parse("https://www.google.com/maps/search/?api=1&query=$lat,$lng")
                 context.startActivity(Intent(Intent.ACTION_VIEW, browserUri))
             }
+        }
+
+        holder.btnQr.setOnClickListener {
+            onQrClick(outlet)
         }
 
         holder.btnEdit.setOnClickListener {

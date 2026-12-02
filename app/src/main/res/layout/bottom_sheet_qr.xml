@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/admin_card"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/tvQrTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/outfit"
+        android:textColor="@color/admin_text"
+        android:textSize="17sp"
+        android:textStyle="bold" />
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="16dp"
+        app:cardBackgroundColor="@color/white"
+        app:cardCornerRadius="14dp"
+        app:cardElevation="2dp">
+
+        <ImageView
+            android:id="@+id/imgQrCode"
+            android:layout_width="240dp"
+            android:layout_height="240dp"
+            android:contentDescription="QR Code"
+            android:padding="12dp"
+            android:scaleType="centerInside" />
+    </androidx.cardview.widget.CardView>
+
+    <TextView
+        android:id="@+id/tvPayload"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="@font/outfit"
+        android:gravity="center"
+        android:textColor="@color/admin_muted"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/tvNote"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:fontFamily="@font/outfit"
+        android:gravity="center"
+        android:textColor="@color/admin_amber_dark"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/btnSimpanGaleri"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/bg_btn_amber"
+        android:fontFamily="@font/outfit"
+        android:text="Simpan ke Galeri"
+        android:textColor="@color/admin_text"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/btnBagikanCetak"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/outfit"
+        android:text="Bagikan / Cetak"
+        android:textColor="@color/admin_amber_dark"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:strokeColor="@color/admin_amber" />
+
+</LinearLayout>

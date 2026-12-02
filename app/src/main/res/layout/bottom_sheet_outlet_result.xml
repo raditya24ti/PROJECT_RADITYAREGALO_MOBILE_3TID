@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/sabit_cream"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/tvResultOutletNama"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/archivoblack"
+        android:gravity="center"
+        android:textColor="@color/sabit_navy"
+        android:textSize="20sp" />
+
+    <TextView
+        android:id="@+id/tvResultOutletAlamat"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:fontFamily="@font/inter"
+        android:gravity="center"
+        android:textColor="@color/sabit_gray"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/tvResultOutletJam"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:fontFamily="@font/inter"
+        android:gravity="center"
+        android:textColor="@color/sabit_gold"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvResultOutletTelp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:fontFamily="@font/inter"
+        android:gravity="center"
+        android:textColor="@color/sabit_gray"
+        android:textSize="12sp" />
+
+    <Button
+        android:id="@+id/btnLihatRute"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="24dp"
+        android:backgroundTint="@color/sabit_navy"
+        android:fontFamily="@font/inter"
+        android:text="Lihat Rute"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:cornerRadius="12dp" />
+
+    <Button
+        android:id="@+id/btnScanLagiOutlet"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:fontFamily="@font/inter"
+        android:text="Scan lagi"
+        android:textColor="@color/sabit_navy"
+        android:textSize="14sp" />
+
+</LinearLayout>

@@ -10,12 +10,15 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.rrf_lays.AdminNavHelper
 import com.example.rrf_lays.R
+import com.example.rrf_lays.admin.qr.QrBottomSheet
 import com.example.rrf_lays.data.api.ApiErrorHelper
 import com.example.rrf_lays.data.api.ProdukApiService
 import com.example.rrf_lays.data.api.SupabaseClient
 import com.example.rrf_lays.data.model.Produk
 import com.example.rrf_lays.databinding.ActivityProdukManagementBinding
+import com.example.rrf_lays.util.Format.toRupiah
 import com.example.rrf_lays.util.ImageLoader.loadGambar
+import com.example.rrf_lays.util.QrUtils
 import kotlinx.coroutines.launch
 
 class ProdukManagementActivity : AppCompatActivity() {
@@ -92,6 +95,16 @@ class ProdukManagementActivity : AppCompatActivity() {
                 },
                 onDelete = { produk ->
                     confirmDelete(produk)
+                },
+                onQrClick = { produk ->
+                    val payload = QrUtils.produkPayload(produk.id ?: 0L)
+                    val sheet = QrBottomSheet.newInstance(
+                        payload = payload,
+                        title = produk.nama,
+                        subtitle = "${produk.berat} • ${produk.harga.toRupiah()}",
+                        note = "Tempel di kemasan"
+                    )
+                    sheet.show(supportFragmentManager, "QrBottomSheet")
                 }
             )
             binding.rvProduk.layoutManager = LinearLayoutManager(this)

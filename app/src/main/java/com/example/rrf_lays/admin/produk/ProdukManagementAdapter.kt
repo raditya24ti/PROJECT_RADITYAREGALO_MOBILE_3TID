@@ -15,7 +15,8 @@ import com.example.rrf_lays.util.ImageLoader.loadGambar
 class ProdukManagementAdapter(
     private val listProduk: List<Produk>,
     private val onEdit: (Produk) -> Unit,
-    private val onDelete: (Produk) -> Unit
+    private val onDelete: (Produk) -> Unit,
+    private val onQrClick: (Produk) -> Unit
 ) : RecyclerView.Adapter<ProdukManagementAdapter.ProdukViewHolder>() {
 
     class ProdukViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -23,6 +24,7 @@ class ProdukManagementAdapter(
         val tvNama: TextView = view.findViewById(R.id.tvItemNama)
         val tvBerat: TextView = view.findViewById(R.id.tvItemBerat)
         val tvHarga: TextView = view.findViewById(R.id.tvItemHarga)
+        val btnQr: ImageButton = view.findViewById(R.id.btnItemQr)
         val btnEdit: ImageButton = view.findViewById(R.id.btnItemEdit)
         val btnDelete: ImageButton = view.findViewById(R.id.btnItemDelete)
     }
@@ -38,6 +40,10 @@ class ProdukManagementAdapter(
         holder.tvBerat.text = produk.berat
         holder.tvHarga.text = produk.harga.toRupiah()
         holder.imgProduk.loadGambar(produk.gambar)
+
+        holder.btnQr.setOnClickListener {
+            onQrClick(produk)
+        }
 
         holder.btnEdit.setOnClickListener {
             onEdit(produk)

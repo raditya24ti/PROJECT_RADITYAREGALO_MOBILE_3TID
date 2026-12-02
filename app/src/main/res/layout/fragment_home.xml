@@ -138,6 +138,26 @@
                 android:paddingEnd="20dp"
                 android:clipToPadding="false" />
 
+            <!-- ==================== SCAN QR PRODUK ==================== -->
+            <Button
+                android:id="@+id/btnScanQrProduk"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="20dp"
+                android:backgroundTint="@color/sabit_navy"
+                android:drawableStart="@drawable/ic_qr_scanner"
+                android:drawablePadding="12dp"
+                android:fontFamily="@font/inter"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:text="Scan QR Produk"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:cornerRadius="14dp" />
+
             <!-- ==================== HERO ==================== -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
@@ -383,7 +403,6 @@
                 android:fontFamily="@font/inter" />
 
             <LinearLayout
-                android:id="@+id/layoutPengujian"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"

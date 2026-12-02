@@ -17,6 +17,12 @@ interface OutletApiService {
         @Query("order") order: String? = null
     ): Response<List<Outlet>>
 
+    @GET("outlet")
+    suspend fun getById(
+        @Query("id") idFilter: String,
+        @Query("select") select: String = "*"
+    ): Response<List<Outlet>>
+
     @POST("outlet")
     @Headers("Prefer: return=representation")
     suspend fun create(@Body outlet: Outlet): Response<List<Outlet>>

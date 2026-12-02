@@ -11,11 +11,13 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.rrf_lays.AdminNavHelper
 import com.example.rrf_lays.R
+import com.example.rrf_lays.admin.qr.QrBottomSheet
 import com.example.rrf_lays.data.api.ApiErrorHelper
 import com.example.rrf_lays.data.api.OutletApiService
 import com.example.rrf_lays.data.api.SupabaseClient
 import com.example.rrf_lays.data.model.Outlet
 import com.example.rrf_lays.databinding.ActivityOutletManagementBinding
+import com.example.rrf_lays.util.QrUtils
 import kotlinx.coroutines.launch
 
 class OutletManagementActivity : AppCompatActivity() {
@@ -114,6 +116,16 @@ class OutletManagementActivity : AppCompatActivity() {
                 },
                 onDelete = { outlet ->
                     confirmDelete(outlet)
+                },
+                onQrClick = { outlet ->
+                    val payload = QrUtils.outletPayload(outlet.id ?: 0L)
+                    val sheet = QrBottomSheet.newInstance(
+                        payload = payload,
+                        title = outlet.nama,
+                        subtitle = outlet.alamat,
+                        note = "Tempel di meja kasir outlet"
+                    )
+                    sheet.show(supportFragmentManager, "QrBottomSheet")
                 }
             )
             binding.rvOutlet.layoutManager = LinearLayoutManager(this)
